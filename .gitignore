@@ -26,3 +26,6 @@ env/
 Thumbs.db
 .vscode/
 .idea/
+
+# Streamlit secrets (never commit)
+.streamlit/secrets.toml

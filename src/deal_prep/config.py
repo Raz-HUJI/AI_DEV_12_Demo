@@ -66,7 +66,7 @@ def _environment(env: Mapping[str, str] | None) -> Mapping[str, str]:
         return env
     # Resolve .env from the current working directory (not this file's location), so running from
     # another directory -- e.g. unit tests in a tmp dir -- never picks up the project's real keys.
-    load_dotenv(find_dotenv(usecwd=True), override=False)
+    load_dotenv(find_dotenv(usecwd=True), override=True)
     return os.environ
 
 
@@ -164,3 +164,10 @@ def load_brief_config(
             d.strip() for d in (_get(env, "TAVILY_EXCLUDE_DOMAINS") or "").split(",") if d.strip()
         ),
     )
+
+
+def get_app_access_key(env: Mapping[str, str] | None = None) -> str | None:
+    """Optional Streamlit UI passcode (`APP_ACCESS_KEY`). Returns None when unset/blank."""
+    env = _environment(env)
+    value = (env.get("APP_ACCESS_KEY") or "").strip()
+    return value or None

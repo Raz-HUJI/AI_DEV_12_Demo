@@ -1,0 +1,16 @@
+# Non-secret Streamlit server settings (safe to commit). Never put secrets here; use env vars.
+# Port/address are passed on the command line by the Dockerfile so Railway's $PORT is honoured.
+
+[server]
+headless = true
+enableXsrfProtection = true
+enableCORS = true
+maxUploadSize = 1
+
+[browser]
+gatherUsageStats = false
+
+[client]
+# Never render tracebacks or exception details in the browser (CLAUDE.md guardrail 5).
+showErrorDetails = "none"
+toolbarMode = "minimal"
